@@ -1,0 +1,239 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f5f9;
+    color: #263445;
+}
+
+.container {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+header h1 {
+    color: #173b65;
+    font-size: 32px;
+}
+
+header p {
+    color: #65758b;
+}
+
+.question-box,
+#answerSection {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 15px;
+    border: 1px solid #ccd5e0;
+    border-radius: 8px;
+    font-size: 16px;
+    resize: vertical;
+}
+
+button {
+    margin-top: 15px;
+    padding: 13px 25px;
+    background: #1769aa;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #104f84;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.loading {
+    text-align: center;
+    padding: 20px;
+    color: #1769aa;
+}
+
+.answer {
+    background: #f4f8fc;
+    padding: 20px;
+    border-radius: 8px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.source-item {
+    background: #edf3fa;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    font-size: 13px;
+    color: #718096;
+    margin-top: 35px;
+}
+
+@media (max-width: 600px) {
+    .container {
+        margin: 15px auto;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+}
+/* AI response formatting */
+
+.answer-content {
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+.answer-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+.answer-content th,
+.answer-content td {
+    border: 1px solid #ddd;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+.answer-content th {
+    background-color: #f2f4f7;
+    font-weight: bold;
+}
+
+.answer-content tr:nth-child(even) {
+    background-color: #f9fafb;
+}
+
+.answer-content h1,
+.answer-content h2,
+.answer-content h3 {
+    margin-top: 18px;
+    margin-bottom: 10px;
+}
+
+.answer-content ul,
+.answer-content ol {
+    padding-left: 25px;
+}
+
+/* LB Finance corporate branding */
+
+.site-header {
+    background: #FFFFFF;
+    border-top: 5px solid #D92028;
+    padding: 22px 30px;
+    border-radius: 10px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+}
+
+.brand-area {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.company-logo {
+    width: 175px;
+    height: auto;
+    object-fit: contain;
+}
+
+.brand-divider {
+    width: 1px;
+    height: 50px;
+    background: #DDDDDD;
+}
+
+.app-title h1 {
+    font-size: 23px;
+    margin: 0;
+    color: #1C1C1C;
+}
+
+.app-title p {
+    font-size: 13px;
+    color: #666666;
+    margin: 7px 0 0;
+}
+
+.header-tag {
+    background: #FFF0F0;
+    color: #D92028;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Responsive header */
+
+@media (max-width: 650px) {
+
+    .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .brand-area {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .company-logo {
+        width: 140px;
+    }
+
+    .brand-divider {
+        display: none;
+    }
+
+    .app-title h1 {
+        font-size: 19px;
+    }
+}

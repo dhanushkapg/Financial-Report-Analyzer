@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+    <title>Annual Report AI Assistant</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+
+<body>
+
+    <div class="container">
+
+      
+<header class="site-header">
+
+    <div class="brand-area">
+
+        <img
+            src="/static/images/lb-finance-logo.svg"
+            alt="LB Finance Logo"
+            class="company-logo"
+        >
+
+        <div class="brand-divider"></div>
+
+        <div class="app-title">
+            <h1>Annual Report AI Assistant</h1>
+            <p>Intelligent Financial Report Analysis</p>
+        </div>
+
+    </div>
+
+    <div class="header-tag">
+        AI POWERED
+    </div>
+
+</header>
+
+
+        <main>
+
+            <div class="question-box">
+
+                <label for="question">Enter your question</label>
+
+                <textarea
+                    id="question"
+                    placeholder="Example: What was the company's revenue in 2025/26?"
+                ></textarea>
+
+                <button id="askButton" onclick="askQuestion()">
+                    Ask Question
+                </button>
+
+            </div>
+
+            <div id="loading" class="loading" hidden>
+                Analysing the annual report...
+            </div>
+
+            <section id="answerSection" hidden>
+
+                <h2>AI Answer</h2>
+
+                <div id="answer" class="answer answer-content"></div>
+
+                <h3>Source References</h3>
+
+                <div id="sources"></div>
+
+            </section>
+
+        </main>
+
+        <footer>
+            <p>AI-generated answers. Please verify important information against the original annual report.</p>
+        </footer>
+
+    </div>
+
+    <script>
+
+        async function askQuestion() {
+
+            const question = document.getElementById("question").value.trim();
+            const answerDiv = document.getElementById("answer");
+            const button = document.getElementById("askButton");
+            const loading = document.getElementById("loading");
+            const answerSection = document.getElementById("answerSection");
+
+            if (question.length < 3) {
+                alert("Please enter a valid question.");
+                return;
+            }
+
+            button.disabled = true;
+            loading.hidden = false;
+            answerSection.hidden = true;
+
+            try {
+
+                const response = await fetch("/ask", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                         query: question
+                    })
+
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.detail || "Something went wrong.");
+                }
+
+                // Display answer safely as text
+                answerDiv.innerHTML = DOMPurify.sanitize(
+                marked.parse(data.answer)
+                    );
+
+                // Display source references
+                const sourcesDiv = document.getElementById("sources");
+                sourcesDiv.replaceChildren();
+
+                data.sources.forEach(source => {
+
+                    const item = document.createElement("div");
+
+                    item.className = "source-item";
+
+                    item.textContent =
+                        `Pages ${source.page_start}–${source.page_end} | ${source.section}`;
+
+                    sourcesDiv.appendChild(item);
+
+                });
+
+                answerSection.hidden = false;
+
+            } catch (error) {
+
+                alert(error.message);
+
+            } finally {
+
+                button.disabled = false;
+                loading.hidden = true;
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
